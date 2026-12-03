@@ -103,7 +103,7 @@ header {
 main {
   max-width: 1000px;
   margin: auto;
-  padding: 0 28px 40px;
+  padding: 28px 28px 40px;
 }
 .hero {
   padding: 64px 0 46px;
@@ -164,7 +164,10 @@ h1 span {
   text-align: center;
   line-height: 31px;
 }
-h2 {
+h2,
+.section-heading h1 {
+  font-weight: 700;
+  line-height: 1.55;
   font-size: 19px;
   letter-spacing: -0.025em;
   margin: 0;
@@ -411,7 +414,8 @@ progress {
   color: var(--muted);
   font-size: 14px;
 }
-.privacy-section h2 {
+.privacy-section h2,
+.section-heading h1 {
   color: var(--green);
 }
 .actions {
