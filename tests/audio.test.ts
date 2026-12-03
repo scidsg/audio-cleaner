@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { encodeWav, decodeWav, subtract } from "../src/audio";
+import { encodeWav, decodeWav, subtract, comparisonGains } from "../src/audio";
 import { spectral, finish, fft } from "../src/dsp";
 import { defaults } from "../src/types";
 import { fixture } from "./fixtures";
@@ -65,4 +65,11 @@ describe("non-destructive audio processing", () => {
     finish(ch, 48000, { ...defaults, normalize: true });
     expect(Math.max(...ch[0].map(Math.abs))).toBeLessThanOrEqual(0.891251);
   });
+});
+
+it("loudness matching only attenuates and cannot add clipping", () => {
+  const [a, b] = comparisonGains(0.3, 0.1);
+  expect(a * 0.3).toBeCloseTo(b * 0.1);
+  expect(a).toBeLessThanOrEqual(1);
+  expect(b).toBeLessThanOrEqual(1);
 });

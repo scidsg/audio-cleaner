@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import WaveSurfer from "wavesurfer.js";
 import Spectrogram from "wavesurfer.js/dist/plugins/spectrogram.esm.js";
-import { rms } from "./audio";
+import { rms, comparisonGains } from "./audio";
 import type { PCM } from "./types";
 function Wave({
   pcm,
@@ -53,21 +53,29 @@ function Wave({
     </div>
   );
 }
-function Spectrum({ pcm }: { pcm: PCM }) {
+function Spectrum({ pcm, onSeek }: { pcm: PCM; onSeek: (v: number) => void }) {
+  const seekRef = useRef(onSeek);
+  seekRef.current = onSeek;
   const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    const plugin = Spectrogram.create({
+      height: 180,
+      labels: true,
+      fftSamples: 1024,
+    });
+    plugin.on("click", (x) =>
+      seekRef.current((x * pcm.channels[0].length) / pcm.sampleRate),
+    );
     const w = WaveSurfer.create({
       container: el.current!,
       height: 1,
       peaks: [pcm.channels[0]],
       duration: pcm.channels[0].length / pcm.sampleRate,
-      plugins: [
-        Spectrogram.create({ height: 180, labels: true, fftSamples: 1024 }),
-      ],
+      plugins: [plugin],
     });
     return () => w.destroy();
   }, [pcm]);
-  return <div ref={el} aria-label="Frequency spectrum over time" />;
+  return <div ref={el} role="img" aria-label="Frequency spectrum over time" />;
 }
 export function Player({
   original,
@@ -98,6 +106,14 @@ export function Player({
       : which === "removed" && removed
         ? removed
         : original;
+  const comparison = useMemo(
+    () => (processed ? comparisonGains(rms(original), rms(processed)) : [1, 1]),
+    [original, processed],
+  );
+  const playbackGain =
+    matched && which !== "removed"
+      ? comparison[which === "original" ? 0 : 1]
+      : 1;
   useEffect(() => {
     setPosition(0);
     setPlaying(false);
@@ -120,10 +136,7 @@ export function Player({
       gain = a.createGain();
     node.buffer = buffer;
     node.loop = loop;
-    gain.gain.value =
-      matched && which === "processed"
-        ? Math.min(4, rms(original) / Math.max(1e-8, rms(selected)))
-        : 1;
+    gain.gain.value = playbackGain;
     node.connect(gain).connect(a.destination);
     clock.current = {
       offset: position >= duration ? 0 : position,
@@ -151,7 +164,17 @@ export function Player({
       source.current = null;
     };
     // Playback position is sampled only on start; seeks restart explicitly.
-  }, [playing, selected, loop, matched, which, original, duration, seekTick]);
+  }, [
+    playing,
+    selected,
+    loop,
+    matched,
+    which,
+    original,
+    duration,
+    seekTick,
+    playbackGain,
+  ]);
   useEffect(
     () => () => {
       void ctx.current?.close();
@@ -195,7 +218,16 @@ export function Player({
                 name="version"
                 checked={which === k}
                 disabled={k !== "original" && !processed}
-                onChange={() => setWhich(k)}
+                onChange={() => {
+                  if (playing && ctx.current)
+                    setPosition(
+                      (clock.current.offset +
+                        ctx.current.currentTime -
+                        clock.current.start) %
+                        duration,
+                    );
+                  setWhich(k);
+                }}
               />
               {k[0].toUpperCase() + k.slice(1)}
             </label>
@@ -246,7 +278,7 @@ export function Player({
           Time runs left to right; frequency increases from bottom to top. Use
           playback and numeric region controls as accessible alternatives.
         </p>
-        {spectrogram && <Spectrum pcm={selected} />}
+        {spectrogram && <Spectrum pcm={selected} onSeek={seek} />}
       </details>
     </>
   );

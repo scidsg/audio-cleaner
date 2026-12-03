@@ -28,9 +28,9 @@ Measured on this development machine (Apple M6, macOS, Chromium 159.0.8154.6), w
 
 | Engine | Mean SNR improvement | Mean SI-SDR improvement | Observed processing speed range |
 |---|---:|---:|---:|
-| Traditional | 2.52 dB | 2.39 dB | 27.8–29.3× real-time |
-| RNNoise | 5.65 dB | 5.17 dB | 15.5–26.3× real-time |
-| DeepFilterNet 3 | 5.77 dB | 5.62 dB | 6.2–14.7× real-time |
+| Traditional | 2.52 dB | 2.39 dB | 28.2–29.8× real-time |
+| RNNoise | 5.65 dB | 5.17 dB | 15.5–26.6× real-time |
+| DeepFilterNet 3 | 5.77 dB | 5.62 dB | 13.6–14.8× real-time |
 
 Means exclude the non-speech preservation case; individual values, including regressions, are published. Speeds include per-worker model acquisition/initialization from the local server and inference, but exclude original media decode/export. Short clips, repeated runs and warm browser caches strongly affect these observations; do not generalize them to mobile devices or advertise targets as universally met.
 
@@ -38,4 +38,6 @@ Both speech models degraded the quiet non-speech case (roughly -3.1 dB SNR impro
 
 To reproduce: `npm ci && npm run build`, start `npm run preview -- --port 4173`, install Playwright Chromium, then run `node scripts/benchmark.mjs`. Set `PLAYWRIGHT_BROWSERS_PATH` if using a nondefault browser cache. This regenerates the measured JSON; timing values vary.
 
-A broader licensed environmental/voice corpus, STOI/DNSMOS, blind listening, mobile performance, confidence intervals and peak-memory measurements remain pending. Do not label this release production-ready based on these data or CI alone.
+STOI (pystoi 0.4.1, standard rather than extended) was scored locally on all 66 speech-case results. Mean input STOI was 0.8532; output means were 0.8578 traditional, 0.8964 RNNoise and 0.8933 DeepFilterNet. Individual values and tooling versions are in the JSON. No STOI is assigned to the non-speech tone. To regenerate: install `benchmarks/requirements.txt` in a local Python 3.13 virtual environment, run the browser benchmark with `BENCHMARK_AUDIO=1`, then `python scripts/score-stoi.py`. Intermediate float PCM stays under `.tmp/benchmark-audio/` and is not committed. Pystoi source and MIT licensing: https://github.com/mpariente/pystoi; NumPy and SciPy are BSD-licensed, evaluation-only dependencies.
+
+A broader licensed environmental/voice corpus, permitted DNSMOS, blind listening, mobile performance, confidence intervals and peak-memory measurements remain pending. Do not label this release production-ready based on these data or CI alone.

@@ -46,6 +46,23 @@ for (const engine of ["Traditional", "Fast", "High quality"])
     await expect(
       page.getByText("Restoration ready.", { exact: false }),
     ).toBeVisible({ timeout: 60000 });
+    if (engine === "Traditional") {
+      await page.getByText("Spectrogram", { exact: true }).click();
+      const spectrum = page.getByRole("img", {
+        name: "Frequency spectrum over time",
+      });
+      await expect(spectrum.locator("canvas").last()).toBeVisible();
+      await spectrum.click({ position: { x: 120, y: 100 } });
+      await expect
+        .poll(async () =>
+          Number(
+            await page
+              .getByRole("slider", { name: "Playback position", exact: true })
+              .inputValue(),
+          ),
+        )
+        .toBeGreaterThan(0);
+    }
     await page.getByRole("radio", { name: "Processed", exact: true }).check();
     await page.getByRole("button", { name: "Play", exact: true }).click();
     await expect(
@@ -156,8 +173,19 @@ test("FLAC/MP3 export and report hashes", async ({ page }) => {
   }
 });
 test("cancellation preserves the original and allows recovery", async ({
-  page,
+  browser,
 }) => {
+  const context = await browser.newContext({
+    serviceWorkers: "block",
+    baseURL: test.info().project.use.baseURL,
+  });
+  const page = await context.newPage();
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/vendor/df.wasm", async (route) => {
+    await gate;
+    await route.abort().catch(() => {});
+  });
   await page.goto("./");
   await page.getByLabel("Choose a recording").setInputFiles({
     name: "cancel.wav",
@@ -169,6 +197,7 @@ test("cancellation preserves the original and allows recovery", async ({
   ).toBeVisible({ timeout: 60000 });
   await page.getByRole("button", { name: "Remove background noise" }).click();
   await page.getByRole("button", { name: "Cancel", exact: true }).click();
+  release();
   await expect(
     page.getByText("Cancelled. The original recording is unchanged."),
   ).toBeVisible();
@@ -177,6 +206,7 @@ test("cancellation preserves the original and allows recovery", async ({
   await expect(
     page.getByText("Restoration ready.", { exact: false }),
   ).toBeVisible({ timeout: 60000 });
+  await context.close();
 });
 test("mobile dark layout and expanded controls are accessible", async ({
   browser,
@@ -203,7 +233,12 @@ test("mobile dark layout and expanded controls are accessible", async ({
   await context.close();
 });
 
-test("model integrity failures stop processing", async ({ page }) => {
+test("model integrity failures stop processing", async ({ browser }) => {
+  const context = await browser.newContext({
+    serviceWorkers: "block",
+    baseURL: test.info().project.use.baseURL,
+  });
+  const page = await context.newPage();
   await page.route("**/vendor/df.wasm", (route) =>
     route.fulfill({
       status: 200,
@@ -228,6 +263,7 @@ test("model integrity failures stop processing", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Remove background noise" }),
   ).toBeEnabled();
+  await context.close();
 });
 test("explicit local save and clearing remove the stored original", async ({
   page,
@@ -303,4 +339,113 @@ test("explicit local save and clearing remove the stored original", async ({
     }
   });
   expect(after).toBe(false);
+});
+
+test("video export copies the visual bitstream unchanged", async ({ page }) => {
+  page.on("requestfailed", (r) => console.log("FAILED", r.url(), r.failure()));
+  page.on("pageerror", (e) => console.log("PAGE ERROR", e.message));
+  const { readFile } = await import("node:fs/promises");
+  await page.goto("./");
+  const input = await page.evaluate(async () => {
+    const base = new URL("./", location.href).href;
+    // Test fixture generation only; the application decodes in a worker.
+    const module = await import(
+      /* @vite-ignore */ new URL("vendor/ffmpeg-core.js", base).href
+    );
+    const ff = await module.default({
+      wasmBinary: new Uint8Array(
+        await (
+          await fetch(new URL("vendor/ffmpeg-core.wasm", base), {
+            cache: "no-store",
+          })
+        ).arrayBuffer(),
+      ),
+    });
+    ff.exec(
+      "-v",
+      "error",
+      "-f",
+      "lavfi",
+      "-i",
+      "color=c=blue:s=160x90:r=10:d=2",
+      "-f",
+      "lavfi",
+      "-i",
+      "sine=frequency=440:sample_rate=48000:duration=2",
+      "-c:v",
+      "mpeg4",
+      "-c:a",
+      "aac",
+      "-shortest",
+      "input.mp4",
+    );
+    return Array.from(ff.FS.readFile("input.mp4")) as number[];
+  });
+  await page.getByLabel("Choose a recording").setInputFiles({
+    name: "test.mp4",
+    mimeType: "video/mp4",
+    buffer: Buffer.from(input),
+  });
+  await expect(
+    page.getByText("Recording ready.", { exact: false }),
+  ).toBeVisible({ timeout: 60000 });
+  await page.getByRole("radio", { name: /^Traditional/ }).check();
+  await page.getByRole("button", { name: "Remove background noise" }).click();
+  await expect(
+    page.getByText("Restoration ready.", { exact: false }),
+  ).toBeVisible({ timeout: 60000 });
+  await page.getByRole("combobox", { name: /^Format/ }).selectOption("video");
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download result" }).click();
+  const output = await readFile((await (await downloading).path()) as string);
+  const hashes = await page.evaluate(
+    async ({ input, output }) => {
+      const base = new URL("./", location.href).href;
+      const module = await import(
+        /* @vite-ignore */ new URL("vendor/ffmpeg-core.js", base).href
+      );
+      const ff = await module.default({
+        wasmBinary: new Uint8Array(
+          await (
+            await fetch(new URL("vendor/ffmpeg-core.wasm", base), {
+              cache: "no-store",
+            })
+          ).arrayBuffer(),
+        ),
+      });
+      const result = [];
+      for (const [name, bytes] of [
+        ["original", input],
+        ["exported", output],
+      ] as const) {
+        ff.FS.writeFile(name + ".mp4", Uint8Array.from(bytes));
+        ff.exec(
+          "-v",
+          "error",
+          "-i",
+          name + ".mp4",
+          "-map",
+          "0:v:0",
+          "-c",
+          "copy",
+          "-f",
+          "m4v",
+          name + ".m4v",
+        );
+        const data = ff.FS.readFile(name + ".m4v");
+        result.push(
+          Array.from(
+            new Uint8Array(
+              await crypto.subtle.digest("SHA-256", new Uint8Array(data)),
+            ),
+          )
+            .map((x) => x.toString(16).padStart(2, "0"))
+            .join(""),
+        );
+      }
+      return result;
+    },
+    { input, output: Array.from(output) },
+  );
+  expect(hashes[0]).toBe(hashes[1]);
 });

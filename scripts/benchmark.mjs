@@ -1,5 +1,5 @@
 import { chromium } from "playwright";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 const fixtures = JSON.parse(
   await readFile("benchmarks/fixtures/manifest.json", "utf8"),
@@ -12,13 +12,32 @@ const browser = await chromium.launch({ channel: "chromium" });
 const page = await browser.newPage();
 await page.goto(base);
 const records = [];
+const capture = process.env.BENCHMARK_AUDIO === "1";
+let currentFixture = "";
+if (capture) {
+  await mkdir(".tmp/benchmark-audio", { recursive: true });
+  await page.exposeFunction(
+    "saveBenchmarkAudio",
+    async ({ kind, engine, reference, noisy, output }) => {
+      const stem =
+        currentFixture.replace(".flac", "") + "-" + kind + "-" + engine;
+      for (const [suffix, data] of Object.entries({ reference, noisy, output }))
+        await writeFile(
+          `.tmp/benchmark-audio/${stem}-${suffix}.f32`,
+          Buffer.from(data, "base64"),
+        );
+    },
+  );
+}
+
 try {
   for (const fixture of fixtures) {
+    currentFixture = fixture.file;
     const bytes = await readFile(`benchmarks/fixtures/${fixture.file}`);
     if (createHash("sha256").update(bytes).digest("hex") !== fixture.sha256)
       throw Error("Fixture integrity mismatch");
     const result = await page.evaluate(
-      async ({ data, base, worker }) => {
+      async ({ data, base, worker, capture }) => {
         const { default: core } = await import(
           new URL("vendor/ffmpeg-core.js", base).href
         );
@@ -194,6 +213,23 @@ try {
               });
             }).finally(() => w.terminate());
             const after = metric(target, answer.done.channels[0]);
+            if (capture && kind !== "quiet-non-speech") {
+              const encode = (samples) => {
+                const bytes = new Uint8Array(samples.slice(lead).buffer);
+                let text = "";
+                for (let i = 0; i < bytes.length; i += 8192)
+                  text += String.fromCharCode(...bytes.subarray(i, i + 8192));
+                return btoa(text);
+              };
+              await globalThis.saveBenchmarkAudio({
+                kind,
+                engine,
+                reference: encode(target),
+                noisy: encode(noisy),
+                output: encode(answer.done.channels[0]),
+              });
+            }
+
             results.push({
               kind,
               engine,
@@ -211,7 +247,7 @@ try {
         }
         return results;
       },
-      { data: Array.from(bytes), base, worker },
+      { data: Array.from(bytes), base, worker, capture },
     );
     records.push(...result.map((r) => ({ fixture: fixture.file, ...r })));
     console.log(
@@ -224,6 +260,7 @@ try {
       {
         date: new Date().toISOString(),
         browser: browser.version(),
+        application_worker_sha256: manifest[worker],
         method:
           "Two excerpts from one LibriSpeech speaker, first 5 seconds, resampled to 48 kHz, 0.5 s noise-only lead-in, deterministic synthetic/proxy interference at 5 dB SNR; strength 80%; metrics exclude lead-in. Not representative quality certification.",
         model_assets: JSON.parse(await readFile("assets.lock.json", "utf8")),

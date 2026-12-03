@@ -1,6 +1,7 @@
 {
-  "date": "2026-12-03T06:44:56.875Z",
+  "date": "2026-12-03T06:56:02.983Z",
   "browser": "159.0.8154.6",
+  "application_worker_sha256": "a6ba1eb91ca4b35e3c8dbba6d054b1dc9f97a2c5ae0fb686792da38d139ffa14",
   "method": "Two excerpts from one LibriSpeech speaker, first 5 seconds, resampled to 48 kHz, 0.5 s noise-only lead-in, deterministic synthetic/proxy interference at 5 dB SNR; strength 80%; metrics exclude lead-in. Not representative quality certification.",
   "model_assets": {
     "df.js": {
@@ -40,9 +41,11 @@
       "si_sdr_input_db": 4.994744851293118,
       "si_sdr_output_db": 13.3931959029144,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.1947999997138977,
-      "realtime_multiple": 27.823408665094156,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.19219999980926514,
+      "realtime_multiple": 28.199791911439558,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.9708041155212337,
+      "stoi_output": 0.9773310696026842
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -54,9 +57,11 @@
       "si_sdr_input_db": 4.994744851293118,
       "si_sdr_output_db": 14.596540303712915,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.3486000003814697,
-      "realtime_multiple": 15.547905892337765,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.35019999980926514,
+      "realtime_multiple": 15.47687036822381,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.9708041155212337,
+      "stoi_output": 0.9792108388114513
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -68,9 +73,11 @@
       "si_sdr_input_db": 4.994744851293118,
       "si_sdr_output_db": 17.75563108325792,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.871,
-      "realtime_multiple": 6.222732491389208,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3933999996185303,
+      "realtime_multiple": 13.777325890329518,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.9708041155212337,
+      "stoi_output": 0.9918151175439529
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -82,9 +89,11 @@
       "si_sdr_input_db": 4.996779461338447,
       "si_sdr_output_db": 8.56607150790619,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.18769999980926513,
-      "realtime_multiple": 28.875865772549997,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.1825,
+      "realtime_multiple": 29.698630136986303,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.9065429551844817,
+      "stoi_output": 0.9209952619792371
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -96,9 +105,11 @@
       "si_sdr_input_db": 4.996779461338447,
       "si_sdr_output_db": 14.279020310780554,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.22269999980926514,
-      "realtime_multiple": 24.337674021742448,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22,
+      "realtime_multiple": 24.636363636363637,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.9065429551844817,
+      "stoi_output": 0.9505752874897746
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -110,9 +121,11 @@
       "si_sdr_input_db": 4.996779461338447,
       "si_sdr_output_db": 15.468184441216247,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.3806999998092651,
-      "realtime_multiple": 14.23693197456128,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3775,
+      "realtime_multiple": 14.357615894039736,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.9065429551844817,
+      "stoi_output": 0.9477344737588222
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -124,9 +137,11 @@
       "si_sdr_input_db": 4.990411842975446,
       "si_sdr_output_db": 9.505214892224746,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.18509999990463258,
-      "realtime_multiple": 29.28146949104537,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.1817999997138977,
+      "realtime_multiple": 29.812981345047096,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8493207848643984,
+      "stoi_output": 0.8613901147133328
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -138,9 +153,11 @@
       "si_sdr_input_db": 4.990411842975446,
       "si_sdr_output_db": 9.098678683393675,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.22229999971389772,
-      "realtime_multiple": 24.38146651810883,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.2185,
+      "realtime_multiple": 24.805491990846683,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8493207848643984,
+      "stoi_output": 0.9023493606949434
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -152,9 +169,11 @@
       "si_sdr_input_db": 4.990411842975446,
       "si_sdr_output_db": 12.490840179057201,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.38,
-      "realtime_multiple": 14.263157894736842,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3775,
+      "realtime_multiple": 14.357615894039736,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8493207848643984,
+      "stoi_output": 0.902583726539266
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -166,9 +185,11 @@
       "si_sdr_input_db": 5.00456601983827,
       "si_sdr_output_db": 8.104555025316625,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.187,
-      "realtime_multiple": 28.983957219251337,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18290000009536744,
+      "realtime_multiple": 29.633679590890715,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8151755298212592,
+      "stoi_output": 0.8351713883422407
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -180,9 +201,11 @@
       "si_sdr_input_db": 5.00456601983827,
       "si_sdr_output_db": 11.958449046326223,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.2217000002861023,
-      "realtime_multiple": 24.447451479501705,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22130000019073487,
+      "realtime_multiple": 24.491640286166245,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8151755298212592,
+      "stoi_output": 0.8935339969077639
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -194,9 +217,11 @@
       "si_sdr_input_db": 5.00456601983827,
       "si_sdr_output_db": 13.633128373172578,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.37690000009536745,
-      "realtime_multiple": 14.380472270173975,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.37410000038146973,
+      "realtime_multiple": 14.488104770043375,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8151755298212592,
+      "stoi_output": 0.8999982358741039
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -208,9 +233,11 @@
       "si_sdr_input_db": 5.013617960816996,
       "si_sdr_output_db": 5.359607975839515,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.1857999997138977,
-      "realtime_multiple": 29.171151821022246,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.1837999997138977,
+      "realtime_multiple": 29.488574583442592,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8078796652110579,
+      "stoi_output": 0.8132660681011278
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -222,9 +249,11 @@
       "si_sdr_input_db": 5.013617960816996,
       "si_sdr_output_db": 11.103881927972418,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.22260000038146974,
-      "realtime_multiple": 24.34860732574907,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22409999990463256,
+      "realtime_multiple": 24.185631424839453,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8078796652110579,
+      "stoi_output": 0.8763491741516412
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -236,9 +265,11 @@
       "si_sdr_input_db": 5.013617960816996,
       "si_sdr_output_db": 9.799537988958738,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.3857000002861023,
-      "realtime_multiple": 14.052372299661872,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3816999998092651,
+      "realtime_multiple": 14.199633226901664,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8078796652110579,
+      "stoi_output": 0.8678664109183419
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -250,9 +281,11 @@
       "si_sdr_input_db": 5.010313925557112,
       "si_sdr_output_db": 5.110277323449251,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.1865,
-      "realtime_multiple": 29.06166219839142,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.1832999997138977,
+      "realtime_multiple": 29.569012593888502,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8754598777678688,
+      "stoi_output": 0.8775661397150908
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -264,9 +297,11 @@
       "si_sdr_input_db": 5.010313925557112,
       "si_sdr_output_db": 12.260417325096588,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.22169999980926514,
-      "realtime_multiple": 24.447451532083814,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.21990000009536742,
+      "realtime_multiple": 24.64756706525432,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8754598777678688,
+      "stoi_output": 0.9349973452487642
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -278,9 +313,11 @@
       "si_sdr_input_db": 5.010313925557112,
       "si_sdr_output_db": 10.160599517945814,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.3822999997138977,
-      "realtime_multiple": 14.177347643359067,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.37740000009536745,
+      "realtime_multiple": 14.361420240144112,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8754598777678688,
+      "stoi_output": 0.9016404178440627
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -292,9 +329,11 @@
       "si_sdr_input_db": 4.998720597028391,
       "si_sdr_output_db": 5.148818486152219,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.18669999980926513,
-      "realtime_multiple": 29.030530292111056,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18209999990463258,
+      "realtime_multiple": 29.76386602327569,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8811295138850125,
+      "stoi_output": 0.8696750915602443
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -306,9 +345,11 @@
       "si_sdr_input_db": 4.998720597028391,
       "si_sdr_output_db": 15.50632637395573,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.2115,
-      "realtime_multiple": 25.62647754137116,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.2095,
+      "realtime_multiple": 25.87112171837709,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8811295138850125,
+      "stoi_output": 0.9653812590582747
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -320,9 +361,11 @@
       "si_sdr_input_db": 4.998720597028391,
       "si_sdr_output_db": 7.896718799525918,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.36869999980926516,
-      "realtime_multiple": 14.700298353143095,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.365,
+      "realtime_multiple": 14.849315068493151,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8811295138850125,
+      "stoi_output": 0.8554071063587657
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -334,9 +377,11 @@
       "si_sdr_input_db": 5.005489233894228,
       "si_sdr_output_db": 5.780196815962311,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.18709999990463258,
-      "realtime_multiple": 28.968466075695606,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18209999990463258,
+      "realtime_multiple": 29.76386602327569,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8195189189973264,
+      "stoi_output": 0.817297305816828
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -348,9 +393,11 @@
       "si_sdr_input_db": 5.005489233894228,
       "si_sdr_output_db": 6.312119295737594,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.22209999990463256,
-      "realtime_multiple": 24.403421892513695,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22179999971389772,
+      "realtime_multiple": 24.43642924703029,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8195189189973264,
+      "stoi_output": 0.8218550723356595
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -362,9 +409,11 @@
       "si_sdr_input_db": 5.005489233894228,
       "si_sdr_output_db": 8.103548647181569,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.40619999980926513,
-      "realtime_multiple": 13.343180705428384,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3990999999046326,
+      "realtime_multiple": 13.580556254811182,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8195189189973264,
+      "stoi_output": 0.8770173963714204
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -376,9 +425,11 @@
       "si_sdr_input_db": 4.9972464296888655,
       "si_sdr_output_db": 10.229727858806907,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.18619999980926513,
-      "realtime_multiple": 29.10848552928036,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.1825,
+      "realtime_multiple": 29.698630136986303,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8728143383175577,
+      "stoi_output": 0.8986847367730904
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -390,9 +441,11 @@
       "si_sdr_input_db": 4.9972464296888655,
       "si_sdr_output_db": 9.084769735977392,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.2227000002861023,
-      "realtime_multiple": 24.337673969631503,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22179999971389772,
+      "realtime_multiple": 24.43642924703029,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8728143383175577,
+      "stoi_output": 0.9013847743083102
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -404,9 +457,11 @@
       "si_sdr_input_db": 4.9972464296888655,
       "si_sdr_output_db": 12.511190997648086,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.3876999998092651,
-      "realtime_multiple": 13.9798813584381,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3825,
+      "realtime_multiple": 14.169934640522875,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8728143383175577,
+      "stoi_output": 0.91755100410993
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -418,9 +473,11 @@
       "si_sdr_input_db": 4.972689941149754,
       "si_sdr_output_db": 5.132232788835953,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.18640000009536742,
-      "realtime_multiple": 29.077253204007388,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18369999980926513,
+      "realtime_multiple": 29.504627140052047,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8263024154451085,
+      "stoi_output": 0.8216422227097079
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -432,9 +489,11 @@
       "si_sdr_input_db": 4.972689941149754,
       "si_sdr_output_db": 5.580481932417208,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.22209999990463256,
-      "realtime_multiple": 24.403421892513695,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22059999990463258,
+      "realtime_multiple": 24.56935631161884,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8263024154451085,
+      "stoi_output": 0.8090851289913812
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -446,9 +505,11 @@
       "si_sdr_input_db": 4.972689941149754,
       "si_sdr_output_db": 4.565390240894267,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.403,
-      "realtime_multiple": 13.449131513647641,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.4,
+      "realtime_multiple": 13.549999999999999,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8263024154451085,
+      "stoi_output": 0.8094734920130761
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -456,13 +517,15 @@
       "engine": "traditional",
       "snr_input_db": 4.999999998998806,
       "snr_output_db": 4.999999918114298,
-      "snr_improvement_db": -8.088450798027225e-8,
+      "snr_improvement_db": -8.088450798027225e-08,
       "si_sdr_input_db": 4.933873074166628,
       "si_sdr_output_db": 4.933873069156629,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.18619999980926513,
-      "realtime_multiple": 29.10848552928036,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18309999990463258,
+      "realtime_multiple": 29.601310774565814,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8626822718827392,
+      "stoi_output": 0.86268227183153
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -474,9 +537,11 @@
       "si_sdr_input_db": 4.933873074166628,
       "si_sdr_output_db": 5.167267197253747,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.2062999997138977,
-      "realtime_multiple": 26.272418843997087,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.20410000038146972,
+      "realtime_multiple": 26.55560994546712,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8626822718827392,
+      "stoi_output": 0.8628215057428927
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -488,9 +553,11 @@
       "si_sdr_input_db": 4.933873074166628,
       "si_sdr_output_db": 5.0746112174478055,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.3965,
-      "realtime_multiple": 13.669609079445145,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3916999998092651,
+      "realtime_multiple": 13.83712025182339,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8626822718827392,
+      "stoi_output": 0.8873503702127234
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -502,9 +569,11 @@
       "si_sdr_input_db": 5.015040397337698,
       "si_sdr_output_db": 8.841949814100152,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.187,
-      "realtime_multiple": 28.983957219251337,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18420000028610228,
+      "realtime_multiple": 29.42453849935707,
+      "peak_memory_bytes": null,
+      "stoi_input": null,
+      "stoi_output": null
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -516,9 +585,11 @@
       "si_sdr_input_db": 5.015040397337698,
       "si_sdr_output_db": 4.2468541317101725,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.22340000009536742,
-      "realtime_multiple": 24.261414492776417,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.2205,
+      "realtime_multiple": 24.58049886621315,
+      "peak_memory_bytes": null,
+      "stoi_input": null,
+      "stoi_output": null
     },
     {
       "fixture": "2277-149896-0026.flac",
@@ -530,9 +601,11 @@
       "si_sdr_input_db": 5.015040397337698,
       "si_sdr_output_db": 5.012849004734433,
       "duration_seconds": 5.42,
-      "processing_seconds": 0.32510000038146974,
-      "realtime_multiple": 16.67179327480841,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3175,
+      "realtime_multiple": 17.07086614173228,
+      "peak_memory_bytes": null,
+      "stoi_input": null,
+      "stoi_output": null
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -544,9 +617,11 @@
       "si_sdr_input_db": 5.003937400060634,
       "si_sdr_output_db": 13.284536077317258,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.19019999980926514,
-      "realtime_multiple": 28.916929576842623,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.1862999997138977,
+      "realtime_multiple": 29.522275944425072,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.9773613001515487,
+      "stoi_output": 0.9837327910849769
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -558,9 +633,11 @@
       "si_sdr_input_db": 5.003937400060634,
       "si_sdr_output_db": 13.863057503928538,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.2265,
-      "realtime_multiple": 24.282560706401764,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22519999980926514,
+      "realtime_multiple": 24.422735367043813,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.9773613001515487,
+      "stoi_output": 0.9799719850067354
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -572,9 +649,11 @@
       "si_sdr_input_db": 5.003937400060634,
       "si_sdr_output_db": 14.403259594919886,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.39159999990463257,
-      "realtime_multiple": 14.044943823645124,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3951999998092651,
+      "realtime_multiple": 13.917004055299742,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.9773613001515487,
+      "stoi_output": 0.9856103133043933
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -586,9 +665,11 @@
       "si_sdr_input_db": 4.996895649809259,
       "si_sdr_output_db": 8.597058446332163,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.18930000019073487,
-      "realtime_multiple": 29.054410958575335,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18619999980926513,
+      "realtime_multiple": 29.538131072147966,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8593975493252871,
+      "stoi_output": 0.8680511648860261
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -600,9 +681,11 @@
       "si_sdr_input_db": 4.996895649809259,
       "si_sdr_output_db": 14.564571653491994,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.2277000002861023,
-      "realtime_multiple": 24.15458934163073,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22469999980926514,
+      "realtime_multiple": 24.47708057262409,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8593975493252871,
+      "stoi_output": 0.9365257650402091
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -614,9 +697,11 @@
       "si_sdr_input_db": 4.996895649809259,
       "si_sdr_output_db": 15.47744799862028,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.3825,
-      "realtime_multiple": 14.379084967320262,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3805,
+      "realtime_multiple": 14.45466491458607,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8593975493252871,
+      "stoi_output": 0.9167746052081128
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -628,9 +713,11 @@
       "si_sdr_input_db": 5.049611383873519,
       "si_sdr_output_db": 9.378390535934551,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.1885,
-      "realtime_multiple": 29.177718832891248,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18609999990463258,
+      "realtime_multiple": 29.554003239218105,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8334120226556074,
+      "stoi_output": 0.8428678229091694
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -642,9 +729,11 @@
       "si_sdr_input_db": 5.049611383873519,
       "si_sdr_output_db": 9.187766406923684,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.2265,
-      "realtime_multiple": 24.282560706401764,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.2262000002861023,
+      "realtime_multiple": 24.314765663322238,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8334120226556074,
+      "stoi_output": 0.8943693991841479
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -656,9 +745,11 @@
       "si_sdr_input_db": 5.049611383873519,
       "si_sdr_output_db": 11.72464441799633,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.3882999997138977,
-      "realtime_multiple": 14.164305959444862,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3858999996185303,
+      "realtime_multiple": 14.25239700812868,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8334120226556074,
+      "stoi_output": 0.9100374319761163
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -670,9 +761,11 @@
       "si_sdr_input_db": 5.0075378735495,
       "si_sdr_output_db": 8.103163863250638,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.18869999980926513,
-      "realtime_multiple": 29.146793882137306,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18730000019073487,
+      "realtime_multiple": 29.364655602771684,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.7715745006757014,
+      "stoi_output": 0.7889343335741724
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -684,9 +777,11 @@
       "si_sdr_input_db": 5.0075378735495,
       "si_sdr_output_db": 11.819106016516951,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.22659999990463256,
-      "realtime_multiple": 24.271844670409283,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22459999990463256,
+      "realtime_multiple": 24.48797863907104,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.7715745006757014,
+      "stoi_output": 0.8936439267281976
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -698,9 +793,11 @@
       "si_sdr_input_db": 5.0075378735495,
       "si_sdr_output_db": 13.778308957294191,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.381,
-      "realtime_multiple": 14.435695538057743,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.37809999990463256,
+      "realtime_multiple": 14.546416295655263,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.7715745006757014,
+      "stoi_output": 0.8928113237082763
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -714,7 +811,9 @@
       "duration_seconds": 5.5,
       "processing_seconds": 0.189,
       "realtime_multiple": 29.1005291005291,
-      "peak_memory_bytes": null
+      "peak_memory_bytes": null,
+      "stoi_input": 0.7956394557273947,
+      "stoi_output": 0.7990396615070409
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -726,9 +825,11 @@
       "si_sdr_input_db": 5.00414292572601,
       "si_sdr_output_db": 10.926430171309267,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.22590000009536743,
-      "realtime_multiple": 24.34705620928767,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22459999990463256,
+      "realtime_multiple": 24.48797863907104,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.7956394557273947,
+      "stoi_output": 0.8918388240635012
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -740,9 +841,11 @@
       "si_sdr_input_db": 5.00414292572601,
       "si_sdr_output_db": 11.748336953986183,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.38809999990463256,
-      "realtime_multiple": 14.171605259859597,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3851999998092651,
+      "realtime_multiple": 14.278296995647377,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.7956394557273947,
+      "stoi_output": 0.8929434460351595
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -754,9 +857,11 @@
       "si_sdr_input_db": 5.0119671040440075,
       "si_sdr_output_db": 5.11026374456653,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.18989999961853027,
-      "realtime_multiple": 28.96261195918041,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18840000009536742,
+      "realtime_multiple": 29.193205930020802,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8178964324508943,
+      "stoi_output": 0.8187779231034713
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -768,9 +873,11 @@
       "si_sdr_input_db": 5.0119671040440075,
       "si_sdr_output_db": 12.344296340826135,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.22669999980926514,
-      "realtime_multiple": 24.261138088343383,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22480000019073487,
+      "realtime_multiple": 24.466192150059804,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8178964324508943,
+      "stoi_output": 0.9089939512918968
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -782,9 +889,11 @@
       "si_sdr_input_db": 5.0119671040440075,
       "si_sdr_output_db": 9.240438377251534,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.3842999997138977,
-      "realtime_multiple": 14.311735633865782,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.38159999990463256,
+      "realtime_multiple": 14.41299790716596,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8178964324508943,
+      "stoi_output": 0.8756234796781369
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -796,9 +905,11 @@
       "si_sdr_input_db": 4.993415450699868,
       "si_sdr_output_db": 5.151654876357802,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.18880000019073487,
-      "realtime_multiple": 29.13135590277349,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18809999990463258,
+      "realtime_multiple": 29.23976609669602,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8482450895498235,
+      "stoi_output": 0.829627572646433
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -810,9 +921,11 @@
       "si_sdr_input_db": 4.993415450699868,
       "si_sdr_output_db": 15.566416213922938,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.21340000009536744,
-      "realtime_multiple": 25.77319586477074,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.21420000028610228,
+      "realtime_multiple": 25.676937407347197,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8482450895498235,
+      "stoi_output": 0.9446008553104923
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -824,9 +937,11 @@
       "si_sdr_input_db": 4.993415450699868,
       "si_sdr_output_db": 7.8984211589523055,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.37609999990463255,
-      "realtime_multiple": 14.623770277571476,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.3715,
+      "realtime_multiple": 14.804845222072679,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8482450895498235,
+      "stoi_output": 0.8362480142023851
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -838,9 +953,11 @@
       "si_sdr_input_db": 4.992302492130597,
       "si_sdr_output_db": 5.773313791752278,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.1892000002861023,
-      "realtime_multiple": 29.069767397902076,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18709999990463258,
+      "realtime_multiple": 29.396044910761223,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.7985197030514203,
+      "stoi_output": 0.7910951353746325
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -852,9 +969,11 @@
       "si_sdr_input_db": 4.992302492130597,
       "si_sdr_output_db": 3.0218399885049507,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.22569999980926514,
-      "realtime_multiple": 24.36863094660145,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22469999980926514,
+      "realtime_multiple": 24.47708057262409,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.7985197030514203,
+      "stoi_output": 0.7908446695458864
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -866,9 +985,11 @@
       "si_sdr_input_db": 4.992302492130597,
       "si_sdr_output_db": 7.73242613568724,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.4122999997138977,
-      "realtime_multiple": 13.339801124949183,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.4054000000953674,
+      "realtime_multiple": 13.566847554775936,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.7985197030514203,
+      "stoi_output": 0.8615610305390587
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -880,9 +1001,11 @@
       "si_sdr_input_db": 4.970769576631657,
       "si_sdr_output_db": 10.35851476092558,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.1892000002861023,
-      "realtime_multiple": 29.069767397902076,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18819999980926513,
+      "realtime_multiple": 29.22422957265717,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8738105495097237,
+      "stoi_output": 0.8956365139187055
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -894,9 +1017,11 @@
       "si_sdr_input_db": 4.970769576631657,
       "si_sdr_output_db": 9.034518978782488,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.2265,
-      "realtime_multiple": 24.282560706401764,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22530000019073487,
+      "realtime_multiple": 24.411895230110076,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8738105495097237,
+      "stoi_output": 0.8859857759522319
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -908,9 +1033,11 @@
       "si_sdr_input_db": 4.970769576631657,
       "si_sdr_output_db": 12.33615159689098,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.3903999996185303,
-      "realtime_multiple": 14.088114767864214,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.386,
+      "realtime_multiple": 14.248704663212434,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8738105495097237,
+      "stoi_output": 0.9176715971175862
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -922,9 +1049,11 @@
       "si_sdr_input_db": 4.97344728397366,
       "si_sdr_output_db": 5.11939155961687,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.18930000019073487,
-      "realtime_multiple": 29.054410958575335,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18819999980926513,
+      "realtime_multiple": 29.22422957265717,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8503425004444393,
+      "stoi_output": 0.8422489573392968
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -936,9 +1065,11 @@
       "si_sdr_input_db": 4.97344728397366,
       "si_sdr_output_db": 2.832410312106804,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.22590000009536743,
-      "realtime_multiple": 24.34705620928767,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22540000009536743,
+      "realtime_multiple": 24.401064763411416,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8503425004444393,
+      "stoi_output": 0.8310003958668002
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -950,9 +1081,11 @@
       "si_sdr_input_db": 4.97344728397366,
       "si_sdr_output_db": 3.607226521668096,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.4,
-      "realtime_multiple": 13.75,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.39580000019073486,
+      "realtime_multiple": 13.895907017052972,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8503425004444393,
+      "stoi_output": 0.8020310396076473
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -960,13 +1093,15 @@
       "engine": "traditional",
       "snr_input_db": 5.000000004151575,
       "snr_output_db": 4.999999916755239,
-      "snr_improvement_db": -8.73963363900998e-8,
+      "snr_improvement_db": -8.73963363900998e-08,
       "si_sdr_input_db": 5.106702910616328,
       "si_sdr_output_db": 5.106702908213915,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.1895,
-      "realtime_multiple": 29.023746701846964,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.1877000002861023,
+      "realtime_multiple": 29.30207773903361,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8567286348216907,
+      "stoi_output": 0.8567286344392453
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -978,9 +1113,11 @@
       "si_sdr_input_db": 5.106702910616328,
       "si_sdr_output_db": 5.721726026550581,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.21069999980926513,
-      "realtime_multiple": 26.10346466530062,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.20809999990463257,
+      "realtime_multiple": 26.429601165403763,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8567286348216907,
+      "stoi_output": 0.8663295469075085
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -992,9 +1129,11 @@
       "si_sdr_input_db": 5.106702910616328,
       "si_sdr_output_db": 8.212834830288497,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.3962000002861023,
-      "realtime_multiple": 13.881877829450689,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.39010000038146975,
+      "realtime_multiple": 14.098948973652083,
+      "peak_memory_bytes": null,
+      "stoi_input": 0.8567286348216907,
+      "stoi_output": 0.9022044870885807
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -1006,9 +1145,11 @@
       "si_sdr_input_db": 5.014369034220605,
       "si_sdr_output_db": 8.841142694090973,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.18880000019073487,
-      "realtime_multiple": 29.13135590277349,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.18769999980926513,
+      "realtime_multiple": 29.302077813473243,
+      "peak_memory_bytes": null,
+      "stoi_input": null,
+      "stoi_output": null
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -1020,9 +1161,11 @@
       "si_sdr_input_db": 5.014369034220605,
       "si_sdr_output_db": 4.243043639453823,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.2271000003814697,
-      "realtime_multiple": 24.218405947870593,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.22430000019073487,
+      "realtime_multiple": 24.5207311427688,
+      "peak_memory_bytes": null,
+      "stoi_input": null,
+      "stoi_output": null
     },
     {
       "fixture": "2277-149896-0005.flac",
@@ -1034,9 +1177,19 @@
       "si_sdr_input_db": 5.014369034220605,
       "si_sdr_output_db": 5.012212693198751,
       "duration_seconds": 5.5,
-      "processing_seconds": 0.3257999997138977,
-      "realtime_multiple": 16.881522421208846,
-      "peak_memory_bytes": null
+      "processing_seconds": 0.31930000019073485,
+      "realtime_multiple": 17.22518007113861,
+      "peak_memory_bytes": null,
+      "stoi_input": null,
+      "stoi_output": null
     }
-  ]
+  ],
+  "stoi_tooling": {
+    "implementation": "pystoi 0.4.1",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "sample_rate": 48000,
+    "extended": false,
+    "excluded": "quiet-non-speech"
+  }
 }

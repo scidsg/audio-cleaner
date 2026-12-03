@@ -6,7 +6,7 @@ Core needs HTTPS, WebAssembly, workers, Web Audio, and roughly 70 MiB for offlin
 |---|---|---|
 | Chromium | Automated local workflow passed | Does not replace branded Chrome/Edge hardware tests |
 | WebKit | Automated local workflow passed | Not equivalent to iOS Safari |
-| Firefox | Linux CI required; local Mac test binary could not start its temporary profile | Storage/privacy preferences may restrict features |
+| Firefox | Automated Linux CI workflow passed; local Mac test binary could not start its temporary profile | Storage/privacy preferences may restrict features |
 | Safari macOS/iOS | Manual real-device testing pending | Memory limits, background tab suspension and download behavior |
 | Chrome Android | Manual real-device testing pending | Thermal throttling and memory limits |
 | Edge | Manual branded-browser testing pending | Chromium tests cover engine only |

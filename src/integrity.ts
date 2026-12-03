@@ -9,7 +9,7 @@ export async function verifiedAsset(
   name: keyof typeof lock,
   base: string,
 ): Promise<Uint8Array> {
-  const r = await fetch(new URL(`vendor/${name}`, base));
+  const r = await fetch(new URL(`vendor/${name}`, base), { cache: "no-store" });
   if (!r.ok) throw Error(`Cannot load ${name}. Acquire assets online first.`);
   const b = new Uint8Array(await r.arrayBuffer());
   if (b.length !== lock[name].bytes || (await sha256(b)) !== lock[name].sha256)

@@ -117,3 +117,14 @@ export function subtract(a: PCM, b: PCM): PCM {
     channels: a.channels.map((c, k) => c.map((v, i) => v - b.channels[k][i])),
   };
 }
+
+export function comparisonGains(
+  originalRms: number,
+  processedRms: number,
+): [number, number] {
+  const target = Math.min(originalRms, processedRms);
+  return [
+    originalRms > 0 ? target / originalRms : 1,
+    processedRms > 0 ? target / processedRms : 1,
+  ];
+}

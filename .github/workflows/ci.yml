@@ -11,6 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   validate:
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
@@ -26,9 +27,14 @@ jobs:
       - run: npm run check
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
+      - name: Verify custom-domain and repository base paths
+        run: |
+          BASE_PATH=/ npm run build
+          BASE_PATH=/ node scripts/verify-build.mjs
+          npm run build
       - run: node scripts/verify-build.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: failure()
+        if: failure() || cancelled()
         with:
           name: browser-test-evidence
           path: test-results/
