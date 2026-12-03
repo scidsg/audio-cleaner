@@ -1,0 +1,14 @@
+node_modules/
+dist/
+public/vendor/
+public/LICENSE
+*.tsbuildinfo
+playwright-report/
+test-results/
+.DS_Store
+
+.browsers/
+
+.tmp/
+
+public/sbom.cdx.json

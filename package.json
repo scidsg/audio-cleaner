@@ -1,0 +1,47 @@
+{
+  "name": "audio-cleaner",
+  "version": "0.1.0",
+  "description": "Private, local audio restoration for everyone",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "assets": "node scripts/assets.mjs",
+    "build": "npm run assets && tsc -b && vite build && node scripts/offline.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "eslint src tests && prettier --check src tests scripts *.json *.ts *.js",
+    "format": "prettier --write src tests scripts *.json *.ts *.js",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@lofcz/deepfilternet-web": "0.1.0",
+    "@shiguredo/rnnoise-wasm": "2025.1.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "wavesurfer.js": "8.1.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  },
+  "private": true,
+  "repository": "github:scidsg/audio-cleaner"
+}

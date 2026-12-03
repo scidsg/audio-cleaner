@@ -1,0 +1,27 @@
+{
+  "df.js": {
+    "sha256": "23a28763f4ff796672fb7f83493f118966873857dfefd82256f63f0acb35b3b6",
+    "bytes": 9453,
+    "source": "@lofcz/deepfilternet-web/dist/index.js"
+  },
+  "df.wasm": {
+    "sha256": "596034b83a03b546f33daa14b791bcdb59655cb3a07053ac39ddb0ba42c52fa4",
+    "bytes": 34135648,
+    "source": "@lofcz/deepfilternet-web/dist/df_bg.wasm"
+  },
+  "rnnoise.js": {
+    "sha256": "e6958293a0118bf9860cb2753332f7562531cc987c914552c426cd7d7180a63e",
+    "bytes": 4827304,
+    "source": "@shiguredo/rnnoise-wasm/dist/rnnoise.js"
+  },
+  "ffmpeg-core.js": {
+    "sha256": "67a48f11645f85439f3fde4f2119042c16b374b910206b7a7a24f342e28dcae3",
+    "bytes": 111804,
+    "source": "@ffmpeg/core/dist/esm/ffmpeg-core.js"
+  },
+  "ffmpeg-core.wasm": {
+    "sha256": "9f57947a5bd530d8f00c5b3f2cb2a3492faa7e5d823315342d6a8656d0a6b7b7",
+    "bytes": 32232419,
+    "source": "@ffmpeg/core/dist/esm/ffmpeg-core.wasm"
+  }
+}
