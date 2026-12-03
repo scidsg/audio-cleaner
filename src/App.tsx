@@ -748,43 +748,45 @@ export function App() {
         >
           {message}
         </div>
-        <details>
-          <summary>Privacy, offline use & local storage</summary>
-          <p role="status">
-            {offline
-              ? "Ready for offline use"
-              : "Offline assets acquired on first visit (~70 MB)"}
-          </p>
-          <p>
-            GitHub receives normal requests for application assets, including
-            your IP address. Recordings are never uploaded. Offline use needs
-            a successful initial asset download and available browser storage.
-            Browser eviction can remove cached assets.
-          </p>
-          <p>
-            This app cannot protect against a compromised operating system,
-            malicious extensions, or device surveillance. Processed audio is
-            an altered derivative, not proof of what occurred. Keep the
-            original.
-          </p>
-          <p>
-            Tor Browser may restrict WebAssembly, workers, or storage. If
-            processing is blocked, use a trusted offline browser rather than
-            reducing Tor’s security settings.
-          </p>
-          <div className="actions">
-            <button
-              disabled={!recording || !!busy}
-              onClick={() => void persist()}
-            >
-              Save original on this device
-            </button>
-            <button disabled={!!busy} onClick={() => void restore()}>
-              Open saved recording
-            </button>
-            <button onClick={() => void clear()}>Clear local data</button>
-          </div>
-        </details>
+        <p role="status">
+          {offline
+            ? "Ready for offline use"
+            : "Offline assets acquired on first visit (~70 MB)"}
+        </p>
+        <div>
+          <details>
+            <summary>Privacy, offline use & local storage</summary>
+            <p>
+              GitHub receives normal requests for application assets, including
+              your IP address. Recordings are never uploaded. Offline use needs
+              a successful initial asset download and available browser storage.
+              Browser eviction can remove cached assets.
+            </p>
+            <p>
+              This app cannot protect against a compromised operating system,
+              malicious extensions, or device surveillance. Processed audio is
+              an altered derivative, not proof of what occurred. Keep the
+              original.
+            </p>
+            <p>
+              Tor Browser may restrict WebAssembly, workers, or storage. If
+              processing is blocked, use a trusted offline browser rather than
+              reducing Tor’s security settings.
+            </p>
+            <div className="actions">
+              <button
+                disabled={!recording || !!busy}
+                onClick={() => void persist()}
+              >
+                Save original on this device
+              </button>
+              <button disabled={!!busy} onClick={() => void restore()}>
+                Open saved recording
+              </button>
+              <button onClick={() => void clear()}>Clear local data</button>
+            </div>
+          </details>
+        </div>
       </main>
       <footer>
         <span>Hush Line Audio Cleaner · v{VERSION} · Preview release</span>
